@@ -1,0 +1,110 @@
+@startuml
+'========================
+' ANIMAL MANAGEMENT MODULE
+'========================
+class Species {
+    +species_id : int
+    scientific_name : string
+    common_name : string
+    conservation_status : string
+}
+
+class Animal {
+    +animal_id : int
+    species_id : int
+    zone_id : int
+    name : string
+    sex : char
+    birth_date : date
+}
+
+class Zone {
+    +zone_id : int
+    name : string
+    zone_type : string
+}
+
+class MedicalRecord {
+    +record_id : int
+    animal_id : int
+    veterinarian_id : int
+    date : date
+    diagnosis : string
+}
+
+'========================
+' HUMAN RESOURCES MODULE
+'========================
+class Employee {
+    +employee_id : int
+    first_name : string
+    last_name : string
+    position : string
+}
+
+class Schedule {
+    +schedule_id : int
+    employee_id : int
+    date : date
+    shift : string
+}
+
+class CareAssignment {
+    +assignment_id : int
+    employee_id : int
+    animal_id : int
+    assignment_date : date
+}
+
+'========================
+' FEEDING AND INVENTORY MODULE
+'========================
+class Food {
+    +food_id : int
+    name : string
+    type : string
+    current_stock : int
+}
+
+class Feeding {
+    +feeding_id : int
+    animal_id : int
+    employee_id : int
+    food_id : int
+    date : date
+    quantity_supplied : decimal
+}
+
+class Medication {
+    +medication_id : int
+    name : string
+    current_stock : int
+}
+
+class MedicationAdministration {
+    +administration_id : int
+    animal_id : int
+    employee_id : int
+    medication_id : int
+    date : date
+    dosage : decimal
+}
+
+'========================
+' RELATIONSHIPS
+'========================
+Species "1" -- "0..*" Animal
+Zone "1" -- "0..*" Animal
+Animal "1" -- "0..*" MedicalRecord
+Employee "1" -- "0..*" MedicalRecord
+Employee "1" -- "0..*" Schedule
+Employee "1" -- "0..*" CareAssignment
+Animal "1" -- "0..*" CareAssignment
+Animal "1" -- "0..*" Feeding
+Employee "1" -- "0..*" Feeding
+Food "1" -- "0..*" Feeding
+Animal "1" -- "0..*" MedicationAdministration
+Employee "1" -- "0..*" MedicationAdministration
+Medication "1" -- "0..*" MedicationAdministration
+
+@enduml

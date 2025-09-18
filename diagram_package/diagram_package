@@ -1,0 +1,42 @@
+@startuml
+title Package Diagram: Zoo Management System
+
+'========================
+' PACKAGES
+'========================
+package "Animal Management" as AM {
+    class Species
+    class Animal
+    class Zone
+    class MedicalRecord
+}
+
+package "Human Resources" as HR {
+    class Employee
+    class Schedule
+    class CareAssignment
+}
+
+package "Feeding & Inventory" as FI {
+    class Food
+    class Feeding
+    class Medication
+    class MedicationAdministration
+}
+
+'========================
+' DEPENDENCIES / RELATIONSHIPS
+'========================
+AM.Animal --> AM.Species
+AM.Animal --> AM.Zone
+AM.MedicalRecord --> AM.Animal
+HR.CareAssignment --> HR.Employee
+HR.CareAssignment --> AM.Animal
+FI.Feeding --> AM.Animal
+FI.Feeding --> HR.Employee
+FI.Feeding --> FI.Food
+FI.MedicationAdministration --> AM.Animal
+FI.MedicationAdministration --> HR.Employee
+FI.MedicationAdministration --> FI.Medication
+
+@enduml

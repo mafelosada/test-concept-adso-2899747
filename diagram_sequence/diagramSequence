@@ -1,0 +1,19 @@
+@startuml
+title Sequence Diagram: Record Feeding
+
+actor "Caretaker" as Caretaker
+entity "Animal" as Animal
+entity "Food" as Food
+entity "Feeding" as Feeding
+entity "Inventory System" as Inventory
+
+Caretaker -> Animal : Select assigned animal
+Caretaker -> Food : Select food to provide
+Caretaker -> Inventory : Check current stock
+Inventory --> Caretaker : Return stock available
+Caretaker -> Feeding : Record feeding (animal_id, food_id, quantity, date)
+Feeding --> Inventory : Update food stock
+Inventory --> Feeding : Confirm stock updated
+Feeding --> Caretaker : Feeding recorded successfully
+
+@enduml

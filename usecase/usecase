@@ -1,0 +1,45 @@
+@startuml
+left to right direction
+
+'========================
+' ACTORS
+'========================
+actor "Administrator" as Admin
+actor "Caretaker" as Caretaker
+actor "Veterinarian" as Vet
+actor "Inventory System" as InventorySystem
+
+'========================
+' USE CASES
+'========================
+usecase "Register Animal" as UC1
+usecase "View Animals" as UC2
+usecase "Record Medical Consultation" as UC3
+usecase "Register Employee" as UC4
+usecase "Manage Schedules" as UC5
+usecase "Assign Animal Care" as UC6
+usecase "Record Feeding" as UC7
+usecase "Record Medication Administration" as UC8
+usecase "Manage Inventory" as UC9
+usecase "View Assigned Animals" as UC10
+
+'========================
+' ACTOR - USE CASE RELATIONSHIPS
+'========================
+Admin --> UC1
+Admin --> UC2
+Admin --> UC3
+Admin --> UC4
+Admin --> UC5
+Admin --> UC6
+Admin --> UC7
+Admin --> UC8
+
+Caretaker --> UC10
+
+Vet --> UC3
+Vet --> UC8
+
+InventorySystem --> UC9
+
+@enduml
